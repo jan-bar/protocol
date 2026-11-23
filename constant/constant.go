@@ -18,6 +18,7 @@ const (
 	Revoke           = 111
 	Typing           = 113
 	Quote            = 114
+	Face             = 115
 
 	AdvancedText                 = 117
 	MarkdownText                 = 118
@@ -99,8 +100,9 @@ const (
 	BusinessNotification      = 2001
 	BusinessNotificationEnd   = 2099
 
-	MsgRevokeNotification  = 2101
-	DeleteMsgsNotification = 2102
+	MsgRevokeNotification   = 2101
+	DeleteMsgsNotification  = 2102
+	EditMessageNotification = 2103
 
 	HasReadReceipt = 2200
 

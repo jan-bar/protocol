@@ -519,6 +519,12 @@ message RevokeMsgTips {
   bool isAdminRevoke = 8;
 }
 
+message EditMessageTips {
+  string conversationID = 1;
+  int64 seq = 2;
+  string clientMsgID = 3;
+}
+
 message MessageRevokedContent {
   string revokerID = 1;
   int32 revokerRole = 2;
