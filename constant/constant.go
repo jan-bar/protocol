@@ -100,9 +100,9 @@ const (
 	BusinessNotification      = 2001
 	BusinessNotificationEnd   = 2099
 
-	MsgRevokeNotification   = 2101
-	DeleteMsgsNotification  = 2102
-	EditMessageNotification = 2103
+	MsgRevokeNotification     = 2101
+	DeleteMsgsNotification    = 2102
+	ModifyMessageNotification = 2103
 
 	HasReadReceipt = 2200
 

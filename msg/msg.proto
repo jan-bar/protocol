@@ -87,15 +87,18 @@ message RevokeMsgReq {
 
 message RevokeMsgResp {}
 
-message EditMessageReq {
+message ModifyMessageReq {
   string conversationID = 1;
   int64 seq = 2;
-  string clientMsgID = 3;
-  int32 contentType = 4;
-  string content = 5;
+  string newContent = 3;
+  string oldContent = 4;
+  string ex = 5;
 }
 
-message EditMessageResp {}
+message ModifyMessageResp {
+  int64 modifiedTime = 1;
+  int64 modifiedCount = 2;
+}
 
 message MarkMsgsAsReadReq {
   string conversationID = 1;
@@ -435,7 +438,7 @@ service msg {
   // Get the message delivery status
   rpc GetSendMsgStatus(GetSendMsgStatusReq) returns (GetSendMsgStatusResp);
   rpc RevokeMsg(RevokeMsgReq) returns (RevokeMsgResp);
-  rpc EditMessage(EditMessageReq) returns (EditMessageResp);
+  rpc ModifyMessage(ModifyMessageReq) returns (ModifyMessageResp);
   // mark as read
   rpc MarkMsgsAsRead(MarkMsgsAsReadReq) returns (MarkMsgsAsReadResp);
   rpc MarkConversationAsRead(MarkConversationAsReadReq) returns (MarkConversationAsReadResp);

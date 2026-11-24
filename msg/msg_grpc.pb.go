@@ -39,6 +39,7 @@ const (
 	Msg_SetSendMsgStatus_FullMethodName                 = "/openim.msg.msg/SetSendMsgStatus"
 	Msg_GetSendMsgStatus_FullMethodName                 = "/openim.msg.msg/GetSendMsgStatus"
 	Msg_RevokeMsg_FullMethodName                        = "/openim.msg.msg/RevokeMsg"
+	Msg_ModifyMessage_FullMethodName                    = "/openim.msg.msg/ModifyMessage"
 	Msg_MarkMsgsAsRead_FullMethodName                   = "/openim.msg.msg/MarkMsgsAsRead"
 	Msg_MarkConversationAsRead_FullMethodName           = "/openim.msg.msg/MarkConversationAsRead"
 	Msg_SetConversationHasReadSeq_FullMethodName        = "/openim.msg.msg/SetConversationHasReadSeq"
@@ -92,6 +93,7 @@ type MsgClient interface {
 	// Get the message delivery status
 	GetSendMsgStatus(ctx context.Context, in *GetSendMsgStatusReq, opts ...grpc.CallOption) (*GetSendMsgStatusResp, error)
 	RevokeMsg(ctx context.Context, in *RevokeMsgReq, opts ...grpc.CallOption) (*RevokeMsgResp, error)
+	ModifyMessage(ctx context.Context, in *ModifyMessageReq, opts ...grpc.CallOption) (*ModifyMessageResp, error)
 	// mark as read
 	MarkMsgsAsRead(ctx context.Context, in *MarkMsgsAsReadReq, opts ...grpc.CallOption) (*MarkMsgsAsReadResp, error)
 	MarkConversationAsRead(ctx context.Context, in *MarkConversationAsReadReq, opts ...grpc.CallOption) (*MarkConversationAsReadResp, error)
@@ -307,6 +309,16 @@ func (c *msgClient) RevokeMsg(ctx context.Context, in *RevokeMsgReq, opts ...grp
 	return out, nil
 }
 
+func (c *msgClient) ModifyMessage(ctx context.Context, in *ModifyMessageReq, opts ...grpc.CallOption) (*ModifyMessageResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ModifyMessageResp)
+	err := c.cc.Invoke(ctx, Msg_ModifyMessage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *msgClient) MarkMsgsAsRead(ctx context.Context, in *MarkMsgsAsReadReq, opts ...grpc.CallOption) (*MarkMsgsAsReadResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(MarkMsgsAsReadResp)
@@ -484,6 +496,7 @@ type MsgServer interface {
 	// Get the message delivery status
 	GetSendMsgStatus(context.Context, *GetSendMsgStatusReq) (*GetSendMsgStatusResp, error)
 	RevokeMsg(context.Context, *RevokeMsgReq) (*RevokeMsgResp, error)
+	ModifyMessage(context.Context, *ModifyMessageReq) (*ModifyMessageResp, error)
 	// mark as read
 	MarkMsgsAsRead(context.Context, *MarkMsgsAsReadReq) (*MarkMsgsAsReadResp, error)
 	MarkConversationAsRead(context.Context, *MarkConversationAsReadReq) (*MarkConversationAsReadResp, error)
@@ -565,6 +578,9 @@ func (UnimplementedMsgServer) GetSendMsgStatus(context.Context, *GetSendMsgStatu
 }
 func (UnimplementedMsgServer) RevokeMsg(context.Context, *RevokeMsgReq) (*RevokeMsgResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RevokeMsg not implemented")
+}
+func (UnimplementedMsgServer) ModifyMessage(context.Context, *ModifyMessageReq) (*ModifyMessageResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ModifyMessage not implemented")
 }
 func (UnimplementedMsgServer) MarkMsgsAsRead(context.Context, *MarkMsgsAsReadReq) (*MarkMsgsAsReadResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method MarkMsgsAsRead not implemented")
@@ -971,6 +987,24 @@ func _Msg_RevokeMsg_Handler(srv interface{}, ctx context.Context, dec func(inter
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Msg_ModifyMessage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ModifyMessageReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MsgServer).ModifyMessage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Msg_ModifyMessage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MsgServer).ModifyMessage(ctx, req.(*ModifyMessageReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Msg_MarkMsgsAsRead_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(MarkMsgsAsReadReq)
 	if err := dec(in); err != nil {
@@ -1305,6 +1339,10 @@ var Msg_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RevokeMsg",
 			Handler:    _Msg_RevokeMsg_Handler,
+		},
+		{
+			MethodName: "ModifyMessage",
+			Handler:    _Msg_ModifyMessage_Handler,
 		},
 		{
 			MethodName: "MarkMsgsAsRead",
